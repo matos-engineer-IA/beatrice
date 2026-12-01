@@ -1,0 +1,55 @@
+.lab { background:#101216; color:#e0e3e8; min-height:100vh; font-family:var(--body); }
+.lab a { color:inherit; text-decoration:none; }
+.lab :focus-visible { outline:3px solid #89939f; outline-offset:4px; }
+.lab-nav,.lab-footer { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.6rem clamp(1.4rem,5vw,5rem); border-bottom:1px solid #565e68; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; }
+.lab-hero,.lab-detail { padding:clamp(5rem,10vw,10rem) clamp(1.4rem,5vw,5rem); }
+.lab-kicker { color:#aeb8c3; font-size:.75rem; letter-spacing:.16em; font-weight:700; }
+.lab h1 { font-size:clamp(5rem,14vw,14rem); line-height:.78; letter-spacing:-.07em; margin:2rem 0; text-transform:uppercase; }
+.lab h1 em { color:#89939f; font-style:normal; }
+.lab-hero>p:not(.lab-kicker),.lab-detail>p:not(.lab-kicker) { max-width:30rem; font-size:clamp(1.1rem,1.7vw,1.5rem); line-height:1.5; }
+.lab-hero>a,.lab-link { display:inline-block; margin-top:2rem; padding-bottom:.5rem; border-bottom:1px solid; }
+.lab-experiment { background:#d6dce1; color:#101216; padding:clamp(3rem,7vw,7rem) clamp(1.4rem,5vw,5rem); display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:center; }
+.lab-experiment .lab-kicker { color:#354453; }
+.lab-experiment h2 { font-size:clamp(3rem,7vw,7rem); line-height:.92; letter-spacing:-.055em; margin:2rem 0; }
+.lab-experiment p:not(.lab-kicker) { max-width:29rem; line-height:1.65; }
+.lab-sculpture,.playground-stage { position:relative; min-height:32rem; overflow:hidden; background:linear-gradient(135deg,#11161b,#465461 52%,#171d23); }
+.lab-footer { border-top:1px solid #565e68; border-bottom:0; }
+.playground { margin-top:4rem; display:grid; grid-template-columns:minmax(0,2fr) minmax(16rem,1fr); border:1px solid #565e68; }
+.playground-stage { min-height:35rem; }
+.playground-art { position:absolute; inset:0; background:linear-gradient(140deg,#242d36,#89939f 52%,#202931); }
+.playground-controls { padding:2rem; display:flex; flex-direction:column; gap:2rem; }
+.playground-controls label { display:grid; gap:.8rem; font-size:.85rem; }
+.playground-controls input { width:100%; accent-color:#89939f; }
+.playground-controls select,.playground-controls button { background:#23272e; color:#e0e3e8; border:1px solid #89939f; padding:.8rem; font:inherit; }
+.control-actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+.playground-controls button { cursor:pointer; }
+.playground-controls pre { overflow:auto; color:#b9c4ce; font-size:.7rem; line-height:1.5; }
+@media(max-width:760px) { .lab-experiment,.playground { grid-template-columns:1fr; } .lab-sculpture,.playground-stage { min-height:24rem; } .lab h1 { font-size:clamp(4.2rem,17vw,7rem); } }
+.playground-stage,.playground-controls { min-width:0; }
+
+.lab .lab-sculpture-detail { padding-block: var(--section); }
+.lab .lab-sculpture-detail h1 { font-size: clamp(2.4rem, 6.8vw, 6.5rem); line-height: .98; letter-spacing: -.035em; overflow-wrap: anywhere; margin: 0 0 1rem; }
+.lab-sculpture-detail > p { max-width: 52ch; margin-bottom: 2rem; }
+.lab-graphics ul { display: grid; gap: .65rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
+.lab-graphics a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
+
+.lab-sculpture img, .playground-art img { object-fit: cover; object-position: center; }
+.genie-canvas { background: #151d24; }
+
+.lab-overhaul-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  background: #0c1015;
+}
+.lab-overhaul-hero h1 { font-size: clamp(2.6rem, 6vw, 6.4rem); line-height: .91; letter-spacing: -.038em; }
+.lab-hero-image { position: relative; min-height: clamp(20rem, 34vw, 36rem); }
+.lab-hero-image img { object-fit: cover; }
+.lab-graphics ul { grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); }
+.lab-graphics li { border-bottom: 1px solid var(--rule); }
+.lab-sculpture-detail .chapter > p { margin-block: 1rem 1.5rem; }
+@media (max-width: 760px) {
+  .lab-overhaul-hero { grid-template-columns: minmax(0, 1fr); padding-block: 2.75rem; }
+  .lab-overhaul-hero h1 { font-size: clamp(2.6rem,10vw,4.8rem); }
+}

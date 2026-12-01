@@ -1,0 +1,11 @@
+@keyframes titanium-architectural-reveal {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%)) {
+    [data-ti-architectural] {
+      animation: titanium-architectural-reveal var(--ti-reveal-duration) cubic-bezier(.22, 1, .36, 1) both;
+    }
+  }
+}

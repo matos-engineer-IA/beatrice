@@ -1,0 +1,74 @@
+services:
+  marketing:
+    build:
+      context: .
+      dockerfile: apps/marketing/Dockerfile
+      args:
+        TITANIUM_SITE_URL: "${TITANIUM_SITE_URL:-}"
+        TITANIUM_CONTACT_EMAIL: "${TITANIUM_CONTACT_EMAIL:-}"
+    ports:
+      - "127.0.0.1:${MARKETING_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "127.0.0.1:${BEATRICE_API_PORT:-8000}:8000"
+    environment:
+      BEATRICE_SITE_STRATEGY: "${BEATRICE_SITE_STRATEGY:-template}"
+      BEATRICE_DATABASE: "${BEATRICE_DATABASE:-:memory:}"
+      BEATRICE_ORIGINS: "${BEATRICE_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      BEATRICE_CREATIVE_MODEL: "${BEATRICE_CREATIVE_MODEL:-}"
+      BEATRICE_CREATIVE_INPUT_USD_PER_MILLION: "${BEATRICE_CREATIVE_INPUT_USD_PER_MILLION:-}"
+      BEATRICE_CREATIVE_OUTPUT_USD_PER_MILLION: "${BEATRICE_CREATIVE_OUTPUT_USD_PER_MILLION:-}"
+      BEATRICE_CREATIVE_DAILY_USD: "${BEATRICE_CREATIVE_DAILY_USD:-}"
+      BEATRICE_CREATIVE_MONTHLY_USD: "${BEATRICE_CREATIVE_MONTHLY_USD:-}"
+      BEATRICE_OPENAI_MODEL: "${BEATRICE_OPENAI_MODEL:-}"
+      BEATRICE_AI_DAILY_BUDGET_USD: "${BEATRICE_AI_DAILY_BUDGET_USD:-0}"
+      BEATRICE_AI_MAX_CALL_USD: "${BEATRICE_AI_MAX_CALL_USD:-0}"
+      BEATRICE_AI_DAILY_CALLS: "${BEATRICE_AI_DAILY_CALLS:-0}"
+
+  postgres:
+    profiles: ["infra"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: beatrice
+      POSTGRES_USER: beatrice
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "beatrice", "-d", "beatrice"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    profiles: ["infra"]
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  generator:
+    profiles: ["tools"]
+    build:
+      context: ./packages/templates/auto-premium
+      dockerfile: ../../../infra/docker/generator.Dockerfile
+    network_mode: none
+
+volumes:
+  postgres_data:
+  redis_data:

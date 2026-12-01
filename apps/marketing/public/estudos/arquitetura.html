@@ -1,0 +1,96 @@
+<!doctype html><html lang="pt-BR" class="v2 editorial palette-stone
+type-serif density-airy layout-asymmetric theme-premium">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Estúdio Pátio — demonstração</title><style>:root {
+  color-scheme:light; --page:#edf2ef; --ink:#182820; --muted:#43544a; --accent:#245a43;
+  --action:#fff; --line:#becac0; --panel:#e4ece1; --display:system-ui,sans-serif;
+  --body:system-ui,sans-serif; --gap:clamp(2.8rem,8vw,7rem); --line-length:64ch;
+  --measure:76rem; --radius:.3rem; --edge:clamp(1rem,5vw,4rem);
+}
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--page); font:1rem/1.65 var(--body); overflow-wrap:anywhere; }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2,h3 { font-family:var(--display); line-height:1.05; }
+h1 { font-size:clamp(2.7rem,7.3vw,6.5rem); font-weight:650; letter-spacing:-.065em; max-width:15ch; }
+h2 { font-size:clamp(1.85rem,4vw,3.6rem); letter-spacing:-.045em; }
+h3 { font-size:clamp(1.15rem,2.7vw,1.7rem); }
+p { max-width:var(--line-length); }
+a { color:inherit; text-underline-offset:.22em; }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+header,footer,.notice { border-bottom:1px solid var(--line); }
+.notice { padding:.45rem var(--edge); font-size:.875rem; background:var(--panel); color:var(--ink); text-align:center; }
+nav,main,footer { width:min(100%,var(--measure)); margin-inline:auto; padding-inline:var(--edge); }
+nav,footer,nav div { display:flex; align-items:center; justify-content:space-between; gap:.6rem 1.5rem; flex-wrap:wrap; }
+nav,footer { padding-block:1rem; }
+nav strong { font:700 clamp(1.1rem,3vw,1.75rem) var(--display); }
+nav a { display:inline-flex; min-height:44px; align-items:center; }
+section { padding-block:var(--gap); }
+section:not(.hero) { padding-top:2rem; border-top:1px solid var(--line); display:grid; gap:1.5rem; }
+.hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; }
+.hero-copy { display:grid; justify-items:start; gap:1.25rem; }
+.label,.number,figcaption,footer p { color:var(--muted); font-size:.9rem; }
+.label { font-weight:700; text-transform:uppercase; letter-spacing:.09em; }
+.lede { font-size:clamp(1.02rem,2vw,1.3rem); line-height:1.55; }
+figure img { display:block; width:100%; height:auto; border-radius:var(--radius); }
+figcaption { padding-top:.6rem; }
+.button { display:inline-flex; align-items:center; gap:.75rem; min-height:46px; padding:.65rem 1rem; background:var(--accent); color:var(--action); border-radius:var(--radius); text-decoration:none; font-weight:650; }
+.button:hover { text-decoration:underline; }
+.hero-index { border-inline-start:1px solid var(--line); padding-inline-start:clamp(1rem,4vw,3rem); }
+.hero-index ol { margin:1rem 0 0; padding-inline-start:1.35rem; }
+.offerings,.benefits,.workflow,.categories { padding:0; margin:0; list-style:none; }
+.offerings li { display:grid; grid-template-columns:3rem minmax(0,1fr); align-items:baseline; padding:1.2rem 0; border-top:1px solid var(--line); }
+.offerings p,.workflow p,.feature p,.faq p { color:var(--muted); margin-top:.5rem; }
+.categories { display:flex; gap:.5rem 1.1rem; flex-wrap:wrap; }
+.categories a { display:inline-flex; align-items:center; min-height:44px; }
+.feature { border-inline-start:3px solid var(--accent); padding:1rem 1.5rem; }
+.benefits,.workflow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; }
+.benefits li,.workflow li { border-top:1px solid var(--line); padding-top:1rem; }
+.workflow { counter-reset:step; }
+.workflow li::before { counter-increment:step; content:counter(step,decimal-leading-zero); display:block; margin-bottom:.6rem; color:var(--accent); }
+details { border-top:1px solid var(--line); }
+summary { padding:1rem 0; cursor:pointer; font-weight:650; }
+.faq p { padding-bottom:1rem; }
+#contact { background:var(--panel); padding:2rem 1.5rem; margin-bottom:var(--gap); border-radius:var(--radius); }
+footer { border-top:1px solid var(--line); border-bottom:0; }
+.palette-stone { --page:#f7f0e6; --ink:#2e2822; --muted:#64574c; --accent:#7c4433; --panel:#ece0d0; --line:#cbbba8; --radius:0; }
+.palette-graphite { color-scheme:dark; --page:#101418; --ink:#f4f4e9; --muted:#b9c5bc; --accent:#daf76a; --action:#15190d; --panel:#222a29; --line:#4b5b51; --radius:0; }
+.type-mono { --display:ui-monospace,monospace; }
+.type-serif { --display:Georgia,serif; }
+.density-compact { --gap:clamp(2.6rem,5vw,5rem); }
+.density-airy { --gap:clamp(3.4rem,10vw,8rem); }
+.layout-type-led .hero { grid-template-columns:1fr; }
+.layout-image-led figure { margin-inline-end:calc(var(--edge) * -.4); }
+.layout-asymmetric .hero { grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr); align-items:end; }
+.storefront h1 { text-transform:uppercase; color:var(--accent); max-width:17ch; }
+.storefront .offerings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem; }
+.storefront .offerings li { background:var(--panel); padding:1.2rem; grid-template-columns:1fr; gap:.55rem; border-top:3px solid var(--accent); }
+.editorial section:not(.hero) { max-width:65rem; }
+.editorial section:nth-of-type(even):not(.hero) { margin-inline-start:auto; }
+.editorial h1 { font-weight:400; }
+.technical figure img { box-shadow:0 1rem 2.4rem #1735231c; }
+@media (max-width:700px) {
+  .hero,.layout-asymmetric .hero { grid-template-columns:minmax(0,1fr); }
+  .layout-image-led figure { margin-inline-end:0; }
+  .hero-index { margin-top:.5rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .button { transition:opacity .18s ease-out; }
+  .button:hover { opacity:.88; }
+}
+
+/* Theme choices adjust rhythm and silhouette within the selected composition. */
+.theme-minimalista { --radius:0; --line-length:54ch; }
+.theme-premium .hero-copy { row-gap:1.65rem; }
+.theme-corporativo .button { border-radius:.45rem; }
+.theme-futurista .offerings li { border-top-style:dashed; }
+.theme-cyberpunk .button { border-radius:0; box-shadow:3px 3px 0 var(--line); }
+</style></head>
+<body><div class="notice">Demonstração independente. Site conceitual, não oficial.</div>
+<header><nav aria-label="Navegação"><strong>Estúdio Pátio</strong><div>
+<a href="#offerings">Soluções</a><a href="#contact">Contato</a>
+</div></nav></header>
+<main><section class="hero"><div class="hero-copy">
+<h1>Espaços pensados a partir de quem os vive.</h1><p class="lede">Explore a atuação e as propostas de trabalho apresentadas neste portfólio conceitual.</p>
+<a class="button" href="#offerings">Explorar a atuação <span aria-hidden="true">↗</span></a></div><aside class="hero-index"><p class="label">Áreas de atuação</p><ol><li>Projetos residenciais</li><li>interiores</li><li>consultoria</li></ol></aside></section>
+<section id="about"><h2>Sobre</h2><p class='lede'>Uma apresentação do trabalho e das áreas de atuação do estúdio.</p><p>Estúdio Pátio · Estúdio de arquitetura</p></section><section id="offerings"><h2>Soluções</h2><ol class="offerings"><li id="offer-0"><span class="number">01</span><div><h3>Projetos residenciais</h3></div></li><li id="offer-1"><span class="number">02</span><div><h3>interiores</h3></div></li><li id="offer-2"><span class="number">03</span><div><h3>consultoria</h3></div></li></ol></section><section id="showcase"><h2>Portfólio</h2><div class="feature"><h3>Projetos residenciais</h3><p>Projetos e fotografias de autoria confirmada serão adicionados após autorização.</p></div></section><section id="contact"><h2>Contato</h2><p>Projetos e informações em revisão.</p><p>Dados comerciais a confirmar. Esta prévia não recebe contatos.</p></section></main><footer><strong>Estúdio Pátio</strong><p>Conteúdo demonstrativo · sujeito a revisão</p></footer></body></html>

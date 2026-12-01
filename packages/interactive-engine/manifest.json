@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "effects": [
+    {
+      "id": "motion.clip-path-reveal.v1",
+      "name": "Clip-path Reveal",
+      "version": 1,
+      "description": "Revelação geométrica acionada pelo visitante.",
+      "category": "reveal",
+      "parameters": {
+        "duration_ms": {
+          "type": "integer",
+          "min": 200,
+          "max": 2000,
+          "default": 700
+        },
+        "direction": {
+          "type": "enum",
+          "values": [
+            "horizontal",
+            "vertical",
+            "diagonal",
+            "circle",
+            "split",
+            "polygon"
+          ],
+          "default": "diagonal"
+        }
+      },
+      "presets": [
+        "architectural"
+      ],
+      "dependencies": [],
+      "assets": [],
+      "compatible_components": [
+        "image",
+        "decorative-surface"
+      ],
+      "segments": [
+        "architecture",
+        "solar",
+        "services"
+      ],
+      "mobile": true,
+      "desktop": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "static_export": "verified-css-subset",
+      "cost": "low",
+      "fallback": "static",
+      "implementation": "implemented",
+      "validation": "tested",
+      "examples": [
+        "/lab/clip-path-reveal",
+        "/#projeto-nero"
+      ],
+      "license": "Project Titanium",
+      "runtime": "CSS and browser JavaScript",
+      "portable": {
+        "target_component": "hero-media",
+        "trigger": "load",
+        "preset": "architectural",
+        "quality_profile": "low",
+        "fallback": "static"
+      },
+      "portfolio": {
+        "study": "nero",
+        "preset": "seasonal-menu",
+        "asset": "photograph",
+        "runtime": "css",
+        "fallback": "static-photo",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.liquid-reveal.v1",
+      "name": "Liquid Reveal",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "static_export": false,
+      "dependencies": [],
+      "fallback": "static",
+      "validation": "tested",
+      "examples": [
+        "/lab/liquid-reveal",
+        "/#projeto-atlas"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": false,
+      "cost": "high",
+      "portfolio": {
+        "study": "atlas",
+        "preset": "training-photograph",
+        "asset": "photograph",
+        "runtime": "webgl",
+        "fallback": "static-photo",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.page-flythrough.v1",
+      "name": "Page Flythrough",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "dependencies": [],
+      "static_export": false,
+      "fallback": "static",
+      "validation": "pending",
+      "examples": [
+        "/lab/page-flythrough",
+        "/#projeto-forma"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "high",
+      "portfolio": {
+        "study": "forma",
+        "preset": "daylight-pavilion",
+        "asset": "procedural-scene",
+        "runtime": "webgl",
+        "fallback": "rendered-pavilion",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.object-momentum.v1",
+      "name": "Object Momentum",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "dependencies": [],
+      "static_export": false,
+      "fallback": "static",
+      "validation": "pending",
+      "examples": [
+        "/lab/object-momentum",
+        "/#projeto-essenza"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "medium",
+      "portfolio": {
+        "study": "essenza",
+        "preset": "care-shelf",
+        "asset": "packaging-markup",
+        "runtime": "dom",
+        "fallback": "static-packaging",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.particle-disintegration.v1",
+      "name": "Particle Disintegration",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "static_export": false,
+      "dependencies": [],
+      "fallback": "static",
+      "validation": "tested",
+      "examples": [
+        "/lab/particle-disintegration",
+        "/#projeto-vitra"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "high",
+      "portfolio": {
+        "study": "vitra",
+        "preset": "textured-glass",
+        "asset": "procedural-surface",
+        "runtime": "webgl",
+        "fallback": "rendered-glass",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.genie-scroll.v1",
+      "name": "Genie Scroll",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "Canvas 2D",
+      "dependencies": [],
+      "static_export": false,
+      "fallback": "static",
+      "validation": "pending",
+      "examples": [
+        "/lab/genie-scroll",
+        "/#projeto-noma"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "medium",
+      "portfolio": {
+        "study": "noma",
+        "preset": "warm-interior",
+        "asset": "photograph",
+        "runtime": "canvas-2d",
+        "fallback": "static-photo",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.product-flip.v1",
+      "name": "Product Flip",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "dependencies": [],
+      "static_export": false,
+      "fallback": "static",
+      "validation": "pending",
+      "examples": [
+        "/lab/product-flip",
+        "/#projeto-vortex"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "medium",
+      "portfolio": {
+        "study": "vortex",
+        "preset": "full-face-helmet",
+        "asset": "procedural-surface",
+        "runtime": "webgl",
+        "fallback": "angle-photographs",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.hyperspace-tunnel.v1",
+      "name": "Hyperspace Tunnel",
+      "version": 1,
+      "implementation": "implemented",
+      "runtime": "WebGL",
+      "dependencies": [],
+      "static_export": false,
+      "fallback": "static",
+      "validation": "pending",
+      "examples": [
+        "/lab/hyperspace-tunnel",
+        "/#projeto-axiom"
+      ],
+      "license": "Project Titanium",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "high",
+      "portfolio": {
+        "study": "axiom",
+        "preset": "service-tunnel",
+        "asset": "procedural-scene",
+        "runtime": "webgl",
+        "fallback": "rendered-passage",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.cylinder-carousel.v1",
+      "name": "Cylinder Carousel",
+      "version": 1,
+      "implementation": "implemented",
+      "validation": "pending",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "low",
+      "runtime": "CSS 3D and React adapter",
+      "fallback": "static",
+      "static_export": false,
+      "dependencies": [],
+      "assets": [
+        "local project captures"
+      ],
+      "examples": [
+        "/lab/cylinder-carousel",
+        "/#projeto-obscura"
+      ],
+      "license": "Project Titanium",
+      "portfolio": {
+        "study": "obscura",
+        "preset": "monochrome-collection",
+        "asset": "product-photographs",
+        "runtime": "css-3d",
+        "fallback": "flat-gallery",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    },
+    {
+      "id": "motion.agentic-build.v1",
+      "name": "Agentic Build",
+      "version": 1,
+      "implementation": "implemented",
+      "validation": "pending",
+      "desktop": true,
+      "mobile": true,
+      "reduced_motion": true,
+      "keyboard": true,
+      "cost": "low",
+      "runtime": "Beatrice Core Engine",
+      "fallback": "status text",
+      "static_export": false,
+      "dependencies": [
+        "Core API and worker"
+      ],
+      "examples": [
+        "/#beatrice",
+        "/lab/agentic-build",
+        "/#projeto-solar"
+      ],
+      "license": "Project Titanium",
+      "portfolio": {
+        "study": "solar",
+        "preset": "solar-core-replay",
+        "asset": "recorded-core-run",
+        "runtime": "dom",
+        "fallback": "step-by-step-record",
+        "trigger": "on-demand",
+        "max_active_studies": 1,
+        "exportable": false
+      }
+    }
+  ]
+}

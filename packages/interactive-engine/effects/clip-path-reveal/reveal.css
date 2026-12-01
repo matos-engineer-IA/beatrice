@@ -1,0 +1,15 @@
+/* The default state is visible even when JavaScript is unavailable. */
+.ti-reveal { clip-path: inset(0); }
+.ti-reveal[data-reveal="horizontal"] { clip-path: inset(0 100% 0 0); }
+.ti-reveal[data-reveal="vertical"] { clip-path: inset(0 0 100% 0); }
+.ti-reveal[data-reveal="diagonal"] { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+.ti-reveal[data-reveal="circle"] { clip-path: circle(0% at 50% 50%); }
+.ti-reveal[data-reveal="split"] { clip-path: inset(0 50% 0 50%); }
+.ti-reveal[data-reveal="polygon"] { clip-path: polygon(0 0, 12% 0, 0 32%, 0 100%); }
+.ti-reveal[data-reveal].ti-reveal-visible { clip-path: inset(0); transition: clip-path var(--ti-duration, 700ms) cubic-bezier(.22, 1, .36, 1); }
+.ti-reveal[data-reveal="diagonal"].ti-reveal-visible { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.ti-reveal[data-reveal="circle"].ti-reveal-visible { clip-path: circle(75% at 50% 50%); }
+.ti-reveal[data-reveal="polygon"].ti-reveal-visible { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: reduce) {
+  .ti-reveal[data-reveal][data-reveal], .ti-reveal[data-reveal].ti-reveal-visible { clip-path: none; transition: none; }
+}

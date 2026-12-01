@@ -1,0 +1,53 @@
+{
+  "briefing": {
+    "name": "Horizonte Solar",
+    "segment": "Energia solar fotovoltaica",
+    "services": [
+      "Projetos fotovoltaicos",
+      "instalação",
+      "avaliação técnica"
+    ]
+  },
+  "niche": "solar",
+  "sections": [
+    "hero",
+    "about",
+    "services",
+    "gallery",
+    "highlights",
+    "contact"
+  ],
+  "pages": [
+    "Início",
+    "Serviços"
+  ],
+  "palette": "ink",
+  "effects": [
+    "motion.clip-path-reveal.v1"
+  ],
+  "policy": "passed",
+  "renderer": "fc613079296a52128cb02462e796945fbefa19c2b4e589ca755d6ee2cee37a5b",
+  "checksum": "3278bbbeddf6e23a32cd2456b5f4b224ff9f3f7e647f4156a08ff687cc8a928f",
+  "events": [
+    {
+      "state": "briefing",
+      "ms": 0.0
+    },
+    {
+      "state": "classification",
+      "ms": 0.07
+    },
+    {
+      "state": "rendering",
+      "ms": 0.76
+    },
+    {
+      "state": "validating",
+      "ms": 2.08
+    },
+    {
+      "state": "completed",
+      "ms": 5.05
+    }
+  ]
+}

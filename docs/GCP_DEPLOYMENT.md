@@ -1,0 +1,11 @@
+# Preparação para Compute Engine
+
+Runbook de futura implantação privada. Nenhum recurso foi criado. Comece a estimativa com 2 vCPU, 4 GiB de RAM e 30 GiB de disco persistente para API, worker, PostgreSQL e imagens Docker. São valores de partida para medir, sujeitos à retenção, ao tráfego e ao custo da região. Execute QA com Chromium em ambiente separado. [Compute Engine](https://cloud.google.com/compute/docs).
+
+1. Escolha Ubuntu suportado e instale o Docker Engine com o plugin Compose a partir das instruções do fornecedor. Configure acesso administrativo com chaves e preferencialmente IAP e OS Login. Restrinja SSH às origens administrativas autorizadas. [Docker no Ubuntu](https://docs.docker.com/engine/install/ubuntu/), [SSH com IAP](https://cloud.google.com/compute/docs/connect/ssh-using-iap).
+2. Transfira uma revisão versionada e publique apenas após revisão de componentes, dependências e dados. Mantenha PostgreSQL e Redis sem portas públicas. Use volume persistente para artefatos, PostgreSQL e configurações operacionais. Guarde a DSN e a chave opcional do worker fora do Git com permissões restritas.
+3. Suba PostgreSQL, valide `/ready`, suba o worker e gere um projeto fictício. Abra a prévia e confira o ZIP. Valide fila, backup e restauração antes de disponibilizar qualquer tráfego comercial.
+4. O eventual proxy HTTPS deve escutar 443, com 80 apenas para validação/redirecionamento quando aplicável. Configure domínio autorizado, origens CORS explícitas e limites de corpo e frequência. Exponha administração e documentação apenas na rede privada. Para previews públicos, separe origem de API administrativa e desative registro de URLs com tickets.
+5. Monitore disco, jobs falhos, duração de fila e memória. Para atualizar, faça backup, esvazie a fila e implante API e worker com a mesma imagem. Valide health checks e uma geração. Preserve o volume anterior para recuperação autorizada. [Backup e restauração](BACKUP_RESTORE.md).
+
+Cloud Run e Cloud SQL podem ser avaliados depois que fila e concorrência estiverem validadas. Cloud Storage exige adaptador de storage e política de ciclo de vida; Secret Manager, Artifact Registry e Cloud Logging são opções posteriores. Revise preços e operação antes de contratar.

@@ -1,0 +1,8 @@
+{
+  "name": "Estúdio Horizonte Automotivo",
+  "description": "Uma apresentação conceitual para serviços de cuidado automotivo.",
+  "city": "São Paulo — SP (exemplo)",
+  "services": ["Lavagem detalhada", "Polimento", "Higienização interna"],
+  "highlights": ["Cuidado nos detalhes", "Atendimento personalizado"],
+  "primary": "#143e3d"
+}

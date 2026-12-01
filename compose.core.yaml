@@ -1,0 +1,44 @@
+# Complemento local. Mantém o Compose padrão e seus volumes.
+services:
+  api:
+    image: beatrice-core-local
+    build:
+      args:
+        BEATRICE_INSTALL_GEMINI: "${BEATRICE_INSTALL_GEMINI:-false}"
+    environment:
+      BEATRICE_DATABASE: "${BEATRICE_CORE_DATABASE:-/var/lib/beatrice/core.sqlite3}"
+      BEATRICE_CORE_STORAGE: /var/lib/beatrice/artifacts
+    volumes:
+      - beatrice_core_data:/var/lib/beatrice
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+    restart: unless-stopped
+
+  worker:
+    image: beatrice-core-local
+    pull_policy: never
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "beatrice.worker"]
+    environment:
+      PYTHONPATH: /app/apps/api
+      BEATRICE_DATABASE: "${BEATRICE_CORE_DATABASE:-/var/lib/beatrice/core.sqlite3}"
+      BEATRICE_CORE_STORAGE: /var/lib/beatrice/artifacts
+      LLM_ENABLED: "${LLM_ENABLED:-false}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-none}"
+      LLM_DAILY_CALLS: "${LLM_DAILY_CALLS:-0}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.1-flash-lite}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+    volumes:
+      - beatrice_core_data:/var/lib/beatrice
+    restart: unless-stopped
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  beatrice_core_data:

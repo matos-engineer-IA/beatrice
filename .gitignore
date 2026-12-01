@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+
+.next-dev/
+*.tsbuildinfo
+
+/apps/marketing/audit-results/
+
+# Local credentials, caches and Windows metadata
+.aws/
+*.pem
+*.key
+.pytest_cache/
+.npm/
+*:Zone.Identifier
+*.db
+*.db-wal
+*.db-shm
+
+# Core Engine local data
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
